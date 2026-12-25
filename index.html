@@ -43,8 +43,8 @@ h1 span{display:block;color:var(--red);margin-left:.16em}
 #field{width:96%;height:clamp(345px,calc(100svh - 374px),800px);overflow:hidden}
 #timeline{width:86%;height:12px;border:2px solid;background:var(--paper);position:relative;margin-top:auto}
 #elapsed{height:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
-#timeline i{position:absolute;top:-8px;color:var(--ink);font-style:normal;font-size:19px;line-height:22px}
-#timeline .done{color:#ffba2b;text-shadow:1px 1px var(--ink)}
+#timeline i{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:23px;height:23px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font:normal 16px/1 system-ui;transition:background .12s}
+#timeline .done{background:var(--yellow)}
 #teacher{transform-origin:150px 190px;animation:breathe 3s ease-in-out infinite}
 @keyframes breathe{50%{transform:translateY(-3px) rotate(.45deg)}}
 #stamp{transition:transform .15s;transform-origin:229px 334px}.lift #stamp{transform:translateY(-4px) scale(.64)}
@@ -105,7 +105,13 @@ body:after{opacity:.095}
  h1{font-size:min(13.2cqw,7.7vh);margin:.41em 0 .55em}
  #stageTop{margin-bottom:3vh}
 }
-@media(max-width:370px){#stageTop{font-size:12px}#pauseBtn{gap:3px}}
+#stageTop{white-space:nowrap}
+@media(max-width:410px){
+ #stageTop{font-size:12px;gap:3px;width:96%}
+ #time{font-size:11px;letter-spacing:-.5px}
+ #pauseBtn{gap:2px;padding:0 4px}
+ #pauseBtn .ic{width:15px}
+}
 @media(prefers-reduced-motion:reduce){#stage:not([hidden]),#home:not([hidden]){animation:none}}
 .quiet #stage:not([hidden]),.quiet #home:not([hidden]){animation:none}
 </style></head><body>
@@ -206,21 +212,46 @@ body:after{opacity:.095}
 <path d="M604 320L580 334L604 348Z" fill="#c83823"/>
 <text id="label" x="498" y="385" text-anchor="middle" font-weight="1000" font-size="36" fill="#b63221">肛 门</text>
 <g id="beats" fill="#172f40"></g></svg>
-<div id="timeline"><div id="elapsed"></div><i style="left:33.33%">★</i><i style="left:66.66%">★</i><i style="left:95.83%">★</i></div>
+<div id="timeline" role="progressbar" aria-label="跟练进度" aria-valuemin="0" aria-valuemax="120"><div id="elapsed"></div></div>
 </section></main>
-<footer><span>第 01 套　/　3 节 · 2 分钟</span><div class="spacer"></div><span class="key">120 BPM　✦　单人跟练</span><button id="version" aria-label="版本信息">v1.1.0</button></footer>
+<footer><span>第 01 套　/　4 节 · 2 分钟</span><div class="spacer"></div><span class="key">120 BPM　✦　单人跟练</span><button id="version" aria-label="版本信息">v1.2.0</button></footer>
 <dialog id="modal" aria-labelledby="heading"></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), modal=$('modal'), beat=.5, version=$('version').textContent;
 // Pattern times in seconds. One bar lasts four beats (2 s).
-const ends=[30,56,118], preview=3*beat, speed=300/preview;
+const preview=3*beat, speed=300/preview, barTime=4*beat;
 const demoNote={t:2,d:1}, score=[];
-function addLong(t){score.push({t,d:2*beat})}
-function triplet(t){for(let i=0;i<3;i++)score.push({t:t+i*beat,d:beat/2})}
-for(let t=6;t<ends[0];t+=2)addLong(t);
-for(let t=32;t<ends[1];t+=2)triplet(t);
-for(let t=58;t<ends[2];t+=6){addLong(t);addLong(t+2);triplet(t+4)}
+// Each character represents one bar. L = long, T = three taps,
+// D = two taps, S = two taps starting one beat late.
+const stages=[
+ {name:'第一节 · 原地提肛',bars:'L'.repeat(12),hint:'自然呼吸，别憋气'},
+ {name:'第二节 · 快问快答',bars:'T'.repeat(12),hint:'三连拍 · 跟不上就跳过',intro:'臀大肌，没点你！准备快拍',plain:'下一节是短拍'},
+ {name:'第三节 · 随堂抽查',bars:'LT'.repeat(7),hint:'一次长拍，一组三连拍',intro:'接下来是混合题。允许弃权。',plain:'接下来长短交替'},
+ {name:'第四节 · 错拍挑战',bars:'DLSLL'.repeat(3),hint:'双拍有时晚一拍，看准落点',intro:'别抢答！双拍有时晚一拍',plain:'下一节是错拍双连击'}
+];
+let cursor=6;
+for(const stage of stages){
+ stage.start=cursor;
+ for(const pattern of stage.bars){
+  if(pattern==='L')score.push({t:cursor,d:2*beat});
+  else{
+   const offset=pattern==='S'?beat:0;
+   for(let i=0;i<(pattern==='T'?3:2);i++)score.push({t:cursor+offset+i*beat,d:beat/2})
+  }
+  cursor+=barTime
+ }
+ stage.end=cursor;
+ cursor+=barTime;
+}
+const duration=cursor, ends=stages.map(s=>s.end);
+const markers=stages.map(s=>{
+ const star=document.createElement('i');
+ star.textContent='★';star.style.left=100*s.end/duration+'%';
+ star.title=s.name+' · '+s.end+' 秒';$('timeline').append(star);
+ return star
+});
+$('timeline').setAttribute('aria-valuemax',duration);
 // Reuse SVG nodes so every approaching beat can be previewed at once.
 const blocks=Array.from({length:4},()=>{
  $('notes').insertAdjacentHTML('beforeend','<g><rect x="432" width="132" rx="5"/><text x="498" text-anchor="middle" font-size="32" font-weight="900" fill="#fff4db"></text></g>');
@@ -259,7 +290,7 @@ function schedule(){
  if(!ac||ac.state!=='running'||!running())return;
  while(origin+next*beat/2<ac.currentTime+.1){
   const i=next++,t=i*beat/2,at=origin+t;
-  if(t>=120||volume===2||at<ac.currentTime-.08)continue;
+  if(t>=duration||volume===2||at<ac.currentTime-.08)continue;
   if(t<position){
    if(i%2===0)hit(at,650,470,.12,.6);continue;
   }
@@ -269,15 +300,15 @@ function schedule(){
    if(a&&t===a.t)hit(at,1050,745,.17,.73);
    else if(a&&t===a.t+a.d)hit(at,440,210,.35,.83,'triangle');
    else if(a)hit(at,790,600,.1,.35);
-   else if([6,32,58].some(q=>t>=q-4*beat&&t<q))hit(at,630,430,.12,.44);
+   else if(stages.some(s=>t>=s.start-barTime&&t<s.start))hit(at,630,430,.12,.44);
   }
   if(volume===1)continue;
   const v=a ? .6 : 1;
   if(i%4===0)hit(at,148,48,.26,.8*v);
   if(i%4===2){hit(at,1250,1,.16,.32*v,'noise');hit(at,215,160,.09,.21*v)}
-  if(t>=30&&t<118)hit(at,5800,1,.075,(i%2?.19:.09)*v,'noise');
-  if(t>=58&&t<118&&i%4===1)hit(at,132,110,.21,.29,'triangle');
-  if((t>=30&&t<31.5)||(t>=56&&t<57.5))hit(at,620,1,.09,.25,'noise');
+  if(t>=ends[0]&&t<ends.at(-1))hit(at,5800,1,.075,(i%2?.19:.09)*v,'noise');
+  if(t>=stages[2].start&&t<ends.at(-1)&&i%4===1)hit(at,132,110,.21,.29,'triangle');
+  if(stages.some(s=>s.start>stages[0].start&&t>=s.start-barTime&&t<s.start-beat))hit(at,620,1,.09,.25,'noise');
  }
 }
 function halt(){
@@ -298,22 +329,21 @@ function render(t){
  const demo=now<4&&!count;
  const fast=active&&a.d<beat;
  let cue=count?'准备 '+Math.ceil(remain/beat):demo?'先看示范':fast?'快收':active?(now-a.t<beat?'轻收':'保持'):'放松';
- let msg='自然呼吸，别憋气';
+ const section=stages.find(s=>now<s.end);
+ const waiting=section&&now<section.start;
+ const chapter=!section?'下课':!waiting?section.name:section===stages[0]?'整队':'课间';
+ let msg=section?.hint;
  if(count)msg='保持放松，四拍后继续';
  else if(demo)msg=now<2?(office?'准备开始':'“肛门？”　“到！”'):now<3?'条头触线时轻收':'条尾离线就放松';
- else if(now<6)msg='准备开始 · '+Math.ceil(lead/beat);
- else if(now>=118)msg=office?'本次练习即将结束':'下课。肛门先走，其他部位随后。';
- else if(now>=30&&now<32)msg=office?'下一节是短拍':'臀大肌，没点你！准备快拍';
- else if(now>=56&&now<58)msg=office?'接下来长短交替':'接下来是混合题。允许弃权。';
- else if(now>=32&&now<56)msg='三连拍 · 跟不上就跳过';
- else if(now>=58)msg='两次长拍，一组三连拍';
- const chapter=now<6?'整队':now<30?'第一节 · 原地提肛':now<32?'课间':now<56?'第二节 · 快问快答':now<58?'课间':now<118?'第三节 · 随堂抽查':'下课';
+ else if(!section)msg=office?'本次练习即将结束':'下课。肛门先走，其他部位随后。';
+ else if(waiting)msg=section===stages[0]?'准备开始 · '+Math.ceil(lead/beat):office?section.plain:section.intro;
  showText('chapter',office?chapter.replace('原地提肛','慢节拍'):chapter);
- showText('cue',cue);showText('caption',msg);showText('time',stamp(now)+' / 02:00');
+ showText('cue',cue);showText('caption',msg);showText('time',stamp(now)+' / '+stamp(duration));
  $('cue').classList.toggle('hot',!!active);
  $('field').classList.toggle('lift',!!active||(demo&&now>=2&&now<3));
- $('elapsed').style.transform='scaleX('+now/120+')';
- document.querySelectorAll('#timeline i').forEach((e,i)=>e.classList.toggle('done',now>=ends[i]));
+ $('elapsed').style.transform='scaleX('+now/duration+')';
+ $('timeline').setAttribute('aria-valuenow',Math.floor(now));
+ markers.forEach((e,i)=>e.classList.toggle('done',now>=ends[i]));
  Array.from(dots.children).forEach((d,i)=>d.setAttribute('fill',i===((Math.floor(t/beat)%4+4)%4)?'#c83823':'#abb6a2'));
  let used=0;
  function draw(n){
@@ -336,7 +366,7 @@ function frame(){
  const t=clock()-origin;
  if(t-lastFrame>.65){pause(lastFrame);return}
  lastFrame=t;
- if(t>=120){position=120;finish();return}
+ if(t>=duration){position=duration;render(duration);finish();return}
  if(t>=position)mode='run';
  render(t);raf=requestAnimationFrame(frame)
 }
@@ -350,7 +380,7 @@ function play(resume=false){
 }
 function pause(t=clock()-origin){
  if(!running())return;
- if(mode==='run'){position=Math.min(120,Math.max(position,t));skip=score.findIndex(a=>a.t<=position&&position<a.t+a.d)}
+ if(mode==='run'){position=Math.min(duration,Math.max(position,t));skip=score.findIndex(a=>a.t<=position&&position<a.t+a.d)}
  mode='paused';halt();render(position);showText('cue','放松');$('field').classList.remove('lift');panel('pause')
 }
 function finish(){halt();mode='end';panel('end')}
@@ -374,8 +404,8 @@ function panel(name){
   pre='<svg id="slip" viewBox="-180 -115 360 545"><use href="#coach"/></svg><span class="seal">准假</span>';
   b='<strong>'+(office?'已暂停':'事由：想松口气')+'</strong><p style="text-align:center">请完全放松　·　'+stamp(position)+'</p>'+btn('resume','继续游戏')+btn('restart','重新开始','alt')+btn('endBtn','结束练习','')+btn('options','调整设置','')
  }else if(name==='confirm'){h='从头开始？';b='<p>本次进度会清空，重新从示范开始。</p>'+btn('again','确认重开')+btn('back','返回','alt')}
- else if(name==='end'){h=position>=120?'下课啦！':'本次练习已结束';b='<p>已播放 '+stamp(position)+'　·　完成 '+ends.filter(t=>position>=t).length+' / 3 节</p><p>放松一下，正常呼吸。这里只记录播放进度，不检测身体动作。</p>'+btn('homeBtn','返回首页')+btn('again','再来一轮','alt')}
- else if(name==='info'){h='版本信息';b='<b>Pelvic Floor Drill　'+version+'</b><p>120 BPM · 缩短长条，加入连续三拍和多块预览，课间缩至 2 秒。</p><p>版本遵循 SemVer，依次为主版本、次版本、修订号。</p><p class="small">© 2026 fake-Wittem · MITNC-1.0</p>'+btn('back','知道了')}
+ else if(name==='end'){h=position>=duration?'下课啦！':'本次练习已结束';b='<p>已播放 '+stamp(position)+'　·　完成 '+ends.filter(t=>position>=t).length+' / '+stages.length+' 节</p><p>放松一下，正常呼吸。这里只记录播放进度，不检测身体动作。</p>'+btn('homeBtn','返回首页')+btn('again','再来一轮','alt')}
+ else if(name==='info'){h='版本信息';b='<b>Pelvic Floor Drill　'+version+'</b><p>新增第四节「错拍挑战」，双拍有时推迟一拍。进度条上的四颗星随各节实际结束时间点亮。</p><p>版本遵循 SemVer，依次为主版本、次版本、修订号。</p><p class="small">© 2026 fake-Wittem · MITNC-1.0</p>'+btn('back','知道了')}
  else if(name==='settings'){
   h='训练设置';b='<label>声音<select id="volume"><option>伴奏和提示</option><option>仅提示音</option><option>静音</option></select></label><label>办公室模式<input type="checkbox" id="office"></label><p class="small">隐藏直白的标注和玩笑台词。</p><label>减少装饰动画<input type="checkbox" id="reduce"></label>'+btn('back','完成')
  }else{
