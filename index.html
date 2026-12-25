@@ -201,19 +201,31 @@ body:after{opacity:.095}
 <g id="stamp"><use href="#target" x="229" y="334"/></g>
 <rect x="425" y="34" width="146" height="300" fill="#fffdf1" stroke="#172f40" stroke-width="5" rx="7"/>
 <path d="M425 109h146M425 184h146M425 259h146" stroke="#95ae9c" stroke-width="3" stroke-dasharray="6 7"/>
-<g clip-path="url(#trackClip)"><g id="note"><rect id="bar" x="432" width="132" height="300" rx="5" fill="#c83823"/><text id="kind" x="498" text-anchor="middle" font-size="38" font-weight="900" fill="#fff4db"></text></g></g>
+<g id="notes" clip-path="url(#trackClip)"></g>
 <path d="M250 334H604" stroke="#172f40" stroke-width="6"/>
 <path d="M604 320L580 334L604 348Z" fill="#c83823"/>
 <text id="label" x="498" y="385" text-anchor="middle" font-weight="1000" font-size="36" fill="#b63221">肛 门</text>
 <g id="beats" fill="#172f40"></g></svg>
 <div id="timeline"><div id="elapsed"></div><i style="left:33.33%">★</i><i style="left:66.66%">★</i><i style="left:95.83%">★</i></div>
 </section></main>
-<footer><span>第 01 套　/　3 节 · 2 分钟</span><div class="spacer"></div><span class="key">96 BPM　✦　单人跟练</span><button id="version" aria-label="版本信息">v1.0.0</button></footer>
+<footer><span>第 01 套　/　3 节 · 2 分钟</span><div class="spacer"></div><span class="key">120 BPM　✦　单人跟练</span><button id="version" aria-label="版本信息">v1.1.0</button></footer>
 <dialog id="modal" aria-labelledby="heading"></dialog>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), modal=$('modal'), beat=.625, version=$('version').textContent;
-const score=[10,20,30,50,57.5,65,72.5,90,100,107.5].map(t=>({t,d:[10,20,30,90].includes(t)?2.5:1.25}));
+const $=id=>document.getElementById(id), modal=$('modal'), beat=.5, version=$('version').textContent;
+// Pattern times in seconds. One bar lasts four beats (2 s).
+const ends=[30,56,118], preview=3*beat, speed=300/preview;
+const demoNote={t:2,d:1}, score=[];
+function addLong(t){score.push({t,d:2*beat})}
+function triplet(t){for(let i=0;i<3;i++)score.push({t:t+i*beat,d:beat/2})}
+for(let t=6;t<ends[0];t+=2)addLong(t);
+for(let t=32;t<ends[1];t+=2)triplet(t);
+for(let t=58;t<ends[2];t+=6){addLong(t);addLong(t+2);triplet(t+4)}
+// Reuse SVG nodes so every approaching beat can be previewed at once.
+const blocks=Array.from({length:4},()=>{
+ $('notes').insertAdjacentHTML('beforeend','<g><rect x="432" width="132" rx="5"/><text x="498" text-anchor="middle" font-size="32" font-weight="900" fill="#fff4db"></text></g>');
+ return $('notes').lastElementChild
+});
 let mode='home',position=0,origin=0,skip=-1,ac,noise,master,raf,timer,next,office=false,volume=0,dialogName='';
 const voices=new Set();
 const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -252,20 +264,20 @@ function schedule(){
    if(i%2===0)hit(at,650,470,.12,.6);continue;
   }
   const j=score.findIndex(a=>t>=a.t&&t<=a.t+a.d);
- const a=t>=2.5&&t<=5?{t:2.5,d:2.5}:j<0||j===skip?null:score[j];
-  if(i%2===0){
+  const a=t>=demoNote.t&&t<=demoNote.t+demoNote.d?demoNote:j<0||j===skip?null:score[j];
+  if(i%2===0||a){
    if(a&&t===a.t)hit(at,1050,745,.17,.73);
    else if(a&&t===a.t+a.d)hit(at,440,210,.35,.83,'triangle');
    else if(a)hit(at,790,600,.1,.35);
-   else if([10,50,90].some(q=>t>=q-2.5&&t<q))hit(at,630,430,.12,.44);
+   else if([6,32,58].some(q=>t>=q-4*beat&&t<q))hit(at,630,430,.12,.44);
   }
-  if(volume===1||score.some(e=>e.t===t+beat/2))continue;
+  if(volume===1)continue;
   const v=a ? .6 : 1;
   if(i%4===0)hit(at,148,48,.26,.8*v);
   if(i%4===2){hit(at,1250,1,.16,.32*v,'noise');hit(at,215,160,.09,.21*v)}
-  if(t>=40&&t<115)hit(at,5800,1,.075,(i%2?.19:.09)*v,'noise');
-  if(t>=90&&t<115&&i%4===1)hit(at,132,110,.21,.29,'triangle');
-  if((t>=46&&t<47.5)||(t>=86&&t<87.5))hit(at,620,1,.09,.25,'noise');
+  if(t>=30&&t<118)hit(at,5800,1,.075,(i%2?.19:.09)*v,'noise');
+  if(t>=58&&t<118&&i%4===1)hit(at,132,110,.21,.29,'triangle');
+  if((t>=30&&t<31.5)||(t>=56&&t<57.5))hit(at,620,1,.09,.25,'noise');
  }
 }
 function halt(){
@@ -283,31 +295,40 @@ function render(t){
  const idx=score.findIndex((e,i)=>i!==skip&&e.t+e.d>now),a=score[idx];
  const active=!count&&a&&now>=a.t, lead=a?a.t-t:Infinity;
  const remain=count?position-t:lead;
- const demo=now<7.5&&!count;
- let cue=count?'准备 '+Math.ceil(remain/beat):demo?'先看示范':active?(now-a.t<beat?'轻收':'保持'):'放松';
- let msg=active?'自然呼吸，别憋气':'完全放松，自然呼吸';
+ const demo=now<4&&!count;
+ const fast=active&&a.d<beat;
+ let cue=count?'准备 '+Math.ceil(remain/beat):demo?'先看示范':fast?'快收':active?(now-a.t<beat?'轻收':'保持'):'放松';
+ let msg='自然呼吸，别憋气';
  if(count)msg='保持放松，四拍后继续';
- else if(demo)msg=now<2.5?(office?'准备开始':'“肛门？”　“到！”'):now<5?'条头触线时轻收，先看不用做':'条尾离线就放松，不用点击';
- else if(now>=115)msg=office?'本次练习即将结束':'下课。肛门先走，其他部位随后。';
- else if(now>=40&&now<47.5)msg=office?'下一节是短拍':'臀大肌同学，没点你。下一节短拍！';
- else if(now>=80&&now<87.5)msg=office?'接下来长短交替':'接下来是混合题。允许弃权。';
- else if(!active&&remain<=2.5)msg='下一次'+(a.d===2.5?'长':'短')+'拍 · '+Math.ceil(remain/beat);
- const chapter=now<10?'整队':now<40?'第一节 · 原地提肛':now<50?'课间':now<80?'第二节 · 快问快答':now<90?'课间':now<115?'第三节 · 随堂抽查':'下课';
+ else if(demo)msg=now<2?(office?'准备开始':'“肛门？”　“到！”'):now<3?'条头触线时轻收':'条尾离线就放松';
+ else if(now<6)msg='准备开始 · '+Math.ceil(lead/beat);
+ else if(now>=118)msg=office?'本次练习即将结束':'下课。肛门先走，其他部位随后。';
+ else if(now>=30&&now<32)msg=office?'下一节是短拍':'臀大肌，没点你！准备快拍';
+ else if(now>=56&&now<58)msg=office?'接下来长短交替':'接下来是混合题。允许弃权。';
+ else if(now>=32&&now<56)msg='三连拍 · 跟不上就跳过';
+ else if(now>=58)msg='两次长拍，一组三连拍';
+ const chapter=now<6?'整队':now<30?'第一节 · 原地提肛':now<32?'课间':now<56?'第二节 · 快问快答':now<58?'课间':now<118?'第三节 · 随堂抽查':'下课';
  showText('chapter',office?chapter.replace('原地提肛','慢节拍'):chapter);
  showText('cue',cue);showText('caption',msg);showText('time',stamp(now)+' / 02:00');
  $('cue').classList.toggle('hot',!!active);
- $('field').classList.toggle('lift',!!active||(demo&&now>=2.5&&now<5));
+ $('field').classList.toggle('lift',!!active||(demo&&now>=2&&now<3));
  $('elapsed').style.transform='scaleX('+now/120+')';
- document.querySelectorAll('#timeline i').forEach((e,i)=>e.classList.toggle('done',now>=[40,80,115][i]));
+ document.querySelectorAll('#timeline i').forEach((e,i)=>e.classList.toggle('done',now>=ends[i]));
  Array.from(dots.children).forEach((d,i)=>d.setAttribute('fill',i===((Math.floor(t/beat)%4+4)%4)?'#c83823':'#abb6a2'));
- const delta=demo?2.5-t:lead, dur=demo?2.5:a?.d;
- $('note').style.display=delta<=2.5&&delta>-dur?'':'none';
- if(delta<=2.5&&delta>-dur){
-  const y=334-120*delta;
-  $('bar').setAttribute('height',120*dur);$('bar').setAttribute('y',y-120*dur);
-  $('bar').setAttribute('fill',dur===2.5?'#c83823':'#166558');
-  showText('kind',dur===2.5?'长':'短');$('kind').setAttribute('y',y-20);
+ let used=0;
+ function draw(n){
+  const delta=n.t-t;
+  if(delta>preview||delta<=-n.d)return;
+  const g=blocks[used++], [bar,kind]=g.children;
+  const y=334-speed*delta, h=speed*n.d, short=n.d<beat;
+  g.style.display='';
+  bar.setAttribute('height',h);bar.setAttribute('y',y-h);
+  bar.setAttribute('fill',short?'#166558':'#c83823');
+  kind.textContent=short?'快收':'轻收';kind.setAttribute('y',y-14);
  }
+ if(position<3)draw(demoNote);
+ if(idx>=0)for(let i=idx;i<score.length&&score[i].t-t<=preview;i++)draw(score[i]);
+ for(;used<blocks.length;used++)blocks[used].style.display='none';
 }
 let lastFrame;
 function frame(){
@@ -324,7 +345,7 @@ function play(resume=false){
  if(!resume){position=0;skip=-1}
  $('home').hidden=true;$('stage').hidden=false;document.body.classList.add('playing');
  mode=resume?'count':'run';
- const start=position-(resume?2.5:0);origin=clock()-start;lastFrame=start;next=Math.ceil(start*2/beat-1e-6);
+ const start=position-(resume?4*beat:0);origin=clock()-start;lastFrame=start;next=Math.ceil(start*2/beat-1e-6);
  schedule();timer=setInterval(schedule,25);frame();document.activeElement.blur()
 }
 function pause(t=clock()-origin){
@@ -353,13 +374,13 @@ function panel(name){
   pre='<svg id="slip" viewBox="-180 -115 360 545"><use href="#coach"/></svg><span class="seal">准假</span>';
   b='<strong>'+(office?'已暂停':'事由：想松口气')+'</strong><p style="text-align:center">请完全放松　·　'+stamp(position)+'</p>'+btn('resume','继续游戏')+btn('restart','重新开始','alt')+btn('endBtn','结束练习','')+btn('options','调整设置','')
  }else if(name==='confirm'){h='从头开始？';b='<p>本次进度会清空，重新从示范开始。</p>'+btn('again','确认重开')+btn('back','返回','alt')}
- else if(name==='end'){h=position>=120?'下课啦！':'本次练习已结束';b='<p>已播放 '+stamp(position)+'　·　完成 '+[40,80,115].filter(t=>position>=t).length+' / 3 节</p><p>放松一下，正常呼吸。这里只记录播放进度，不检测身体动作。</p>'+btn('homeBtn','返回首页')+btn('again','再来一轮','alt')}
- else if(name==='info'){h='版本信息';b='<b>Pelvic Floor Drill　'+version+'</b><p>首个正式版 · 三节跟练、四拍数入、离线声音和办公室模式。</p><p>版本遵循 SemVer，依次为主版本、次版本、修订号。</p><p class="small">© 2026 fake-Wittem · MITNC-1.0</p>'+btn('back','知道了')}
+ else if(name==='end'){h=position>=120?'下课啦！':'本次练习已结束';b='<p>已播放 '+stamp(position)+'　·　完成 '+ends.filter(t=>position>=t).length+' / 3 节</p><p>放松一下，正常呼吸。这里只记录播放进度，不检测身体动作。</p>'+btn('homeBtn','返回首页')+btn('again','再来一轮','alt')}
+ else if(name==='info'){h='版本信息';b='<b>Pelvic Floor Drill　'+version+'</b><p>120 BPM · 缩短长条，加入连续三拍和多块预览，课间缩至 2 秒。</p><p>版本遵循 SemVer，依次为主版本、次版本、修订号。</p><p class="small">© 2026 fake-Wittem · MITNC-1.0</p>'+btn('back','知道了')}
  else if(name==='settings'){
   h='训练设置';b='<label>声音<select id="volume"><option>伴奏和提示</option><option>仅提示音</option><option>静音</option></select></label><label>办公室模式<input type="checkbox" id="office"></label><p class="small">隐藏直白的标注和玩笑台词。</p><label>减少装饰动画<input type="checkbox" id="reduce"></label>'+btn('back','完成')
  }else{
   h=name==='help'?'怎么玩？':'开课前，认真说一句';
-  b=(name==='help'?'<p>① 看右边的节拍条，不用按键。条头触线轻收，条尾过线完全放松。</p><p>② 长条 4 拍，短条 2 拍。高木鱼声提示轻收，低音提示放松。</p><p>③ 空格暂停或继续。阶段星章只记录播放进度，不评判动作。</p>':'<p>前 10 秒先看示范。条头触线轻收，条尾过线就放松。全程无需点击。</p>')+safety+'<p class="small">节拍仅供参考，练习前请确认适合自己。</p>'+btn('again','开始跟练')+btn('back','返回首页','')
+  b=(name==='help'?'<p>① 看右边的节拍条，不用按键。条头触线轻收，条尾过线完全放松。</p><p>② 长条收 1 秒，短块跟拍快收快放。高木鱼声提示轻收，低音提示放松。</p><p>③ 空格暂停或继续。阶段星章只记录播放进度，不评判动作。</p>':'<p>前 6 秒先看示范和倒数。条头触线轻收，条尾过线就放松。全程无需点击。</p>')+safety+'<p class="small">节拍仅供参考，练习前请确认适合自己。</p>'+btn('again','开始跟练')+btn('back','返回首页','')
  }
  modal.innerHTML='<div class="line"></div>'+pre+'<h2 id="heading">'+h+'</h2>'+b;
  if(!modal.open)modal.showModal();
