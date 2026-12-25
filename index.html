@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>肛门，请就位！ · 提肛广播体操</title>
+<style>
+:root{--ink:#172f40;--red:#c83823;--green:#166558;--paper:#fff3d6;--yellow:#ffbd39;--sky:#b3d9ca;color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f6ebcf;display:flex;flex-direction:column;min-height:100svh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;z-index:5}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:none;display:inline-flex;gap:.6em;align-items:center;justify-content:center;font-weight:800;padding:0 14px;min-height:44px;transition:transform .16s,background .16s}
+button:hover{background:#16334810}button:active{transform:translateY(2px)}button:focus-visible{outline:4px solid #006cdf;outline-offset:3px}
+svg{display:block;overflow:visible}.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+header,footer{width:min(94%,1440px);margin:auto;display:flex;align-items:center;gap:14px;flex:none}
+header{height:84px}footer{height:64px;font-size:14px;font-weight:bold}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:.09em;font-weight:1000}
+.brand svg{width:49px;height:49px}
+.spacer{flex:1}.stripes{height:12px;background:linear-gradient(var(--red) 28%,transparent 28% 36%,#e6a027 36% 64%,transparent 64% 72%,var(--green) 72%);transform:skew(-28deg);margin:0 15px}
+header button{border:2px solid;border-radius:28px}header button:last-child{width:46px;padding:0}
+main{position:relative;border:3px solid var(--ink);width:min(94%,1440px);margin:auto;isolation:isolate;overflow:hidden;flex:1;background:var(--paper);min-height:570px;display:grid;box-shadow:0 4px 0 var(--ink);container-type:inline-size}
+.scene{position:absolute;bottom:0;width:100%;height:100%;z-index:-2;overflow:hidden}
+#home{display:flex;align-items:center;padding:3% 0 9% 7%;position:relative}
+.copy{position:relative;z-index:1}
+.edition{display:flex;align-items:center;gap:12px;font-size:clamp(15px,1.45cqw,23px);font-weight:900;letter-spacing:.16em;color:var(--green)}
+.edition:before,.edition:after{content:"★";color:var(--red);font-size:1.3em}
+h1{font-size:clamp(86px,min(10.5cqw,15vh),159px);letter-spacing:-.055em;line-height:1.08;transform:rotate(-5deg) skew(-10deg);margin:.1em 0 .27em -.04em;font-weight:1000;-webkit-text-stroke:.038em;filter:drop-shadow(3px 4px var(--paper)) drop-shadow(3px 4px #152f4040)}
+h1 span{display:block;color:var(--red);margin-left:.16em}
+.subtitle{font-size:clamp(16px,1.6cqw,24px);font-weight:800;letter-spacing:.08em;margin:0 0 1.45em}
+.actions{display:flex;align-items:center;gap:18px}
+.primary,.alt{border:2.5px solid var(--ink);border-radius:9px;background:var(--red);color:var(--paper);box-shadow:0 5px var(--ink);font-size:21px;font-weight:900;padding:0 1.25em;min-height:60px;letter-spacing:.06em}
+.primary:hover{background:#af2c1a;transform:translateY(-2px)}.alt{background:var(--paper);color:var(--ink);font-size:17px}
+.alt:hover{background:#ffe7a9}.primary:active,.alt:active{box-shadow:0 1px var(--ink);transform:translateY(4px)}
+.hero{position:absolute;right:0;width:53%;height:96%;bottom:1%}
+#version{font:700 15px monospace}.key{font-size:13px;letter-spacing:.07em}
+#stage{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#fff3d6 0%,#fff3d6e6 76%,transparent);padding:8px 0 14px}
+#stageTop{width:94%;display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+#pauseBtn{background:var(--paper);border:2px solid;border-radius:7px}
+#time{font:700 18px monospace}#cue{font-size:clamp(38px,6vh,72px);margin:0;font-weight:1000;letter-spacing:.12em;line-height:1.25;color:var(--green)}
+#cue.hot{color:var(--red)}
+#caption{font-weight:800;font-size:clamp(15px,2.3vh,24px);margin:5px 0;text-align:center}
+#field{width:96%;height:clamp(345px,calc(100svh - 374px),800px);overflow:hidden}
+#timeline{width:86%;height:12px;border:2px solid;background:var(--paper);position:relative;margin-top:auto}
+#elapsed{height:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+#timeline i{position:absolute;top:-8px;color:var(--ink);font-style:normal;font-size:19px;line-height:22px}
+#timeline .done{color:#ffba2b;text-shadow:1px 1px var(--ink)}
+#teacher{transform-origin:150px 190px;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-3px) rotate(.45deg)}}
+#stamp{transition:transform .15s;transform-origin:229px 334px}.lift #stamp{transform:translateY(-4px) scale(.64)}
+.lift .brow{transform:translateY(-5px)}.brow{transition:transform .12s}
+dialog{padding:26px 30px 32px;background:var(--paper);color:var(--ink);width:min(445px,92vw);max-height:91svh;border:3px solid;border-radius:8px;box-shadow:6px 7px 0 var(--ink);text-align:center}
+dialog::backdrop{background:#102c36bd;backdrop-filter:blur(4px)}
+dialog[open]{animation:up .24s ease-out}@keyframes up{from{transform:translateY(12px);opacity:0}}
+dialog h2{font-weight:1000;margin:12px 0 16px;font-size:30px}dialog p{line-height:1.75;margin:12px 0;text-align:left}
+dialog .primary,dialog .alt{width:100%;margin:10px auto 4px;min-height:50px;font-size:18px}
+dialog .line{height:9px;margin:0;background:repeating-linear-gradient(120deg,var(--red) 0 14px,transparent 14px 23px,var(--green) 23px 37px,transparent 37px 46px)}
+.seal{position:absolute;right:12%;top:70px;transform:rotate(15deg);border:4px double;color:var(--red);padding:3px;font-size:23px;font-weight:1000}
+.small{color:var(--green);font-size:14px;font-weight:bold}
+label{display:flex;align-items:center;justify-content:space-between;font-weight:bold;margin:16px 0;min-height:44px}
+input{accent-color:var(--green);width:23px;height:23px}
+select{padding:8px;font:inherit;background:var(--paper);color:var(--ink)}
+#slip{height:116px;margin:auto}#endBtn{margin-top:10px}
+.quiet *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:950px){
+ .primary,.alt{font-size:17px;min-height:53px;padding:0 16px}.actions{gap:12px}#home{padding-left:5%}h1{font-size:10.5cqw}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ header{height:63px;gap:6px}.brand{font-size:17px;gap:5px}.brand svg{width:36px;height:36px}
+ header button{padding:0;width:44px;border:0}header button span,.key{display:none}.stripes{margin:0 4px}
+ footer{height:49px;font-size:12px;gap:0}footer button{padding:0 5px}
+ main{min-height:580px}#home{padding:0;display:block}
+ .copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:5%}
+ h1{font-size:min(13cqw,8vh);margin:.22em 0 .26em;filter:drop-shadow(2px 2px #fff3d6) drop-shadow(2px 2px #192f4333)}
+ h1 span{display:inline;margin-left:-.15em}.edition{font-size:14px}.subtitle{font-size:14px;margin:0}
+ .hero{bottom:14%;height:61%;width:100%}.actions{position:absolute;bottom:4%;width:94%;justify-content:center}
+ .primary,.alt{padding:0 12px;font-size:16px;min-height:49px}.scene{height:72%}
+ #stageTop{font-size:14px;gap:4px}#time{font-size:13px}#pauseBtn{padding:0 8px}
+ #caption{min-height:42px;max-width:94%}#field{height:clamp(300px,calc(100svh - 320px),680px)}
+ body.playing main{min-height:420px}#cue{font-size:36px}
+}
+@media(max-height:660px) and (max-width:740px){
+ main{min-height:445px}.hero{height:57%;bottom:17%}.copy{padding-top:3%}.edition{font-size:12px}h1{font-size:11cqw}
+ #caption{margin:1px 0;min-height:21px;font-size:13px}#field{height:265px}
+ #stageTop{font-size:13px}#cue{font-size:28px}#stage{padding-top:2px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ header,footer{height:46px}main,body.playing main{min-height:290px}
+ #home{display:flex;padding:0 4%}.copy{position:relative;align-items:flex-start;padding:0}.hero{width:48%;height:96%;bottom:1%}
+ h1{font-size:10vh}h1 span{display:block}.actions{position:static;margin-top:13px;width:auto}
+ .primary,.alt{min-height:44px;font-size:14px}.subtitle{margin:0;font-size:13px}
+ #field{height:62svh;width:58%;margin-left:auto}#cue,#caption{position:absolute;left:3%;width:38%;text-align:center;top:32%;font-size:30px}#caption{top:53%;font-size:14px}body.playing header,body.playing footer{display:none}
+}
+h1{letter-spacing:.01em;-webkit-text-stroke:.026em}
+body:after{opacity:.095}
+#stage:not([hidden]),#home:not([hidden]){animation:up .28s ease-out}
+@media(min-width:741px) and (min-aspect-ratio:4/5){
+ h1{line-height:1.13}
+ #field{margin-top:10px}
+}
+@media(max-width:740px) and (min-height:661px){
+ .hero{width:115%;right:-7.5%;bottom:13%;height:63%}
+ .copy{padding-top:7%}
+ h1{font-size:min(13.2cqw,7.7vh);margin:.41em 0 .55em}
+ #stageTop{margin-bottom:3vh}
+}
+@media(max-width:370px){#stageTop{font-size:12px}#pauseBtn{gap:3px}}
+@media(prefers-reduced-motion:reduce){#stage:not([hidden]),#home:not([hidden]){animation:none}}
+.quiet #stage:not([hidden]),.quiet #home:not([hidden]){animation:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#913921" opacity=".3"/></pattern>
+<symbol id="stars" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 62 34 99 37 70 60 80 97 50 76 20 97 30 60 1 37 38 34Z"/></symbol>
+<path id="sound" d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14"/>
+<path id="mute" d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>
+<path id="go" d="M5 3v18l16-9z" fill="currentColor"/>
+<g id="coach" stroke="#172f40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g id="half">
+<path fill="#f49b68" d="M-87 243Q-91 280-85 307L-89 367H-35L-26 268Z"/>
+<path fill="#cb613a" stroke="none" d="M-84 259L-31 270 -36 296Q-50 276-85 277Z"/>
+<path fill="#fffbee" d="M-91 324Q-65 330-36 325L-33 391H-98Z"/>
+<path stroke="#17675b" stroke-width="7" d="M-89 336Q-63 341-39 337M-90 348Q-63 353-39 349"/>
+<path fill="#172f40" d="M-34 380L-29 412Q-71 419-150 411Q-154 397-128 394L-93 372Q-85 369-80 381Z"/>
+<path stroke="#fff3d6" d="M-146 407H-34M-112 387l9 7m1-14 11 8"/>
+<path fill="#f69864" d="M-76 62Q-116 70-159 135Q-171 155-144 173L-88 204L-73 176L-124 146L-61 111Z"/>
+<path stroke="none" fill="#cd5733" d="M-122 149L-116 139L-76 113L-89 169Z"/>
+<path fill="#146655" d="M-33 38Q-96 39-132 98L-81 133L-57 101Z"/>
+<path stroke="#fff3d6" stroke-width="8" d="M-119 90L-83 114"/>
+</g><use href="#half" transform="scale(-1 1)"/>
+<path fill="#f48e5a" d="M-29-12V57H42L33-23Z"/>
+<path fill="#fffdf0" d="M-32 35Q2 58 35 35L76 46Q74 88 94 114L75 186H-76L-92 113Q-72 89-74 47Z"/>
+<path fill="#c0dace" stroke="none" d="M-89 111L-71 64Q-80 155-31 171L-75 168ZM88 112L70 164L30 168Q65 155 88 112"/>
+<path d="M-38 39Q0 69 40 39" stroke="#166558" fill="none" stroke-width="10"/>
+<rect x="-49" y="76" width="98" height="71" rx="3" fill="#183144"/>
+<text x="0" y="134" fill="#fff4db" stroke="none" font-size="65" font-weight="1000" font-family="Arial" text-anchor="middle">01</text>
+<path fill="#d93e25" d="M-72 173Q-105 207-99 269L-9 277L0 259L9 277L99 269Q105 207 72 173Z"/>
+<path d="M-97 255L-12 263M12 263L97 255" stroke="#fff3d6" stroke-width="7"/>
+<path d="M-76 200L-87 245M76 200L87 245" stroke="#ffbb33" stroke-width="6"/>
+<path d="M0 186V253" stroke="#a23021"/>
+<rect x="-76" y="164" width="152" height="22" fill="#183144" rx="5"/>
+<g id="hand">
+<path fill="#f89b68" d="M-106 158Q-85 168-67 162Q-52 159-61 170L-71 175Q-50 184-62 193Q-66 210-82 205Q-104 197-118 181"/>
+<path d="M-75 185L-62 192M-82 192L-70 200"/>
+</g><use href="#hand" transform="scale(-1 1)"/>
+<g id="teacher">
+<path fill="#162f42" d="M-31 16Q-81-13-63-68Q-50-112 5-106Q60-113 74-91Q86-70 58-63Z"/>
+<path fill="#f99e66" d="M-11-69H57L65-35L81-17L62-10Q60 36 28 30Q-7 30-21 1Q-48 5-46-18Q-42-35-24-19L-20-51Z"/>
+<path fill="#192f43" d="M-40-46L-21-19L-9-20L-8-54L48-65Z"/>
+<path d="M-34-14L-28-9M-12-32L15-31"/>
+<path fill="#ffbd39" d="M-66-75Q-13-64 63-81L66-65Q-3-47-68-57Z"/>
+<path fill="#ffbd39" d="M-64-60L-112-42L-100-62L-119-73L-66-73L-98-96L-72-98Z"/>
+<g fill="#fffdf2"><circle cx="22" cy="-30" r="17"/><circle cx="57" cy="-33" r="16"/></g>
+<g fill="#172f40"><ellipse cx="28" cy="-29" rx="3" ry="5"/><ellipse cx="62" cy="-32" rx="3" ry="5"/></g>
+<path class="brow" d="M7-54L29-50M49-54L65-59" stroke-width="6"/>
+<path fill="#172f40" d="M46-5Q64-16 74 3Q61 10 47 3Q35 14 13 8Q27-11 46-5Z"/>
+<path d="M40 15H53"/><path d="M-2-9L6-13M4-4L11-8" stroke="#d15f35" stroke-width="3"/>
+</g></g>
+<g id="target" fill="#fff5d6"><circle r="20" stroke="#193047" stroke-width="3"/><path d="M0-12V12M-11-6L11 6M-11 6L11-6" stroke="#c83823" stroke-width="6"/></g>
+</defs></svg>
+<header><div class="brand"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#c83823"/><path fill="#fff3d6" d="M28 28L6 15L11 26L23 34L10 30L16 39L28 43L30 52L32 43L44 39L50 30L37 34L49 26L54 15L32 28Z"/><circle cx="30" cy="17" r="6" fill="#fff3d6"/></svg><span id="brand">提肛广播体操</span></div>
+<div class="stripes spacer"></div>
+<button id="soundBtn" aria-label="切换声音"><svg class="ic" viewBox="0 0 24 24"><use id="speaker" href="#sound"/></svg><span id="soundName">声音开</span></button>
+<button id="settings" aria-label="设置"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h7m4 0h7M3 18h3m4 0h11M3 12h12m4 0h2"/><circle cx="12" cy="6" r="2.3"/><circle cx="17" cy="12" r="2.3"/><circle cx="8" cy="18" r="2.3"/></svg></button></header>
+<main>
+<svg class="scene" viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#b9d9c9" d="M0 531L1400 394V700H0Z"/>
+<path fill="#75ad93" d="M0 542Q110 480 310 560Q560 515 747 488Q840 396 951 453Q1081 358 1186 448Q1320 339 1400 408V600H0Z"/>
+<path fill="#287568" d="M0 570Q54 510 106 560Q120 528 170 560Q300 520 350 582L755 525Q885 429 929 507Q1003 441 1095 500Q1137 400 1197 463Q1255 405 1321 450Q1339 395 1400 440V655H0Z"/>
+<path fill="#78ab73" d="M0 591L1400 493V700H0Z"/>
+<path fill="#d36239" d="M0 612Q743 518 1400 578V700H0Z"/>
+<g stroke="#ffedc7" stroke-width="5" fill="none"><path d="M0 612Q743 518 1400 578M0 649Q652 528 1400 605M0 703Q560 545 1400 635M300 700Q722 564 1400 678M837 700Q1120 643 1400 722"/></g>
+<path d="M0 612Q743 518 1400 578V700H0Z" fill="url(#dots)"/>
+<g stroke="#193144" stroke-width="4"><path d="M1340 373V491M1295 410V491M45 457V581"/><path fill="#cb3926" stroke="none" d="M1340 374l-57 13 57 18M1295 411l-42 12 42 11M45 457l54 13-54 17"/></g>
+</svg>
+<section id="home">
+<div class="copy"><div class="edition">第 01 套 · 全民健身</div>
+<h1 id="title">肛门，<span>请就位！</span></h1>
+<p class="subtitle">两分钟，跟着节拍动一动</p>
+<div class="actions"><button class="primary" id="start"><svg class="ic" viewBox="0 0 24 24"><use href="#go"/></svg>开始训练</button><button class="alt" id="help"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1-2 2.3M12 17h.01"/></svg>玩法说明</button></div></div>
+<svg class="hero" viewBox="0 0 660 660" role="img" aria-label="一号体育老师穿着红短裤，回头点名">
+<circle cx="330" cy="301" r="256" fill="#ffbf35"/>
+<circle cx="330" cy="301" r="256" fill="url(#dots)" opacity=".55"/>
+<g fill="#fff4db"><path d="M-34 204Q-16 175 26 180Q52 121 108 165Q151 152 167 204Z"/><path d="M461 151Q473 124 496 127Q516 84 555 118Q598 111 608 151Z"/></g>
+<g fill="none" stroke="#193144" stroke-width="6" stroke-linecap="round"><path d="M426 112L459 80M436 135L486 121M414 88L424 55"/></g>
+<ellipse cx="292" cy="607" rx="216" ry="24" fill="#193144" opacity=".38"/>
+<use href="#coach" transform="translate(287 177) scale(1.035)"/>
+<use href="#target" x="287" y="405"/>
+<g id="annotation"><path d="M306 398L469 329H607" fill="none" stroke="#192f43" stroke-width="5"/>
+<circle cx="468" cy="329" r="6" fill="#192f43"/>
+<g transform="rotate(-6 536 294)"><rect x="472" y="259" width="132" height="65" fill="#192f43"/><rect x="467" y="254" width="132" height="65" fill="#fff4db" stroke="#192f43" stroke-width="4"/>
+<text x="533" y="301" font-size="40" font-weight="1000" text-anchor="middle" fill="#c83823">肛 门</text></g></g></svg></section>
+<section id="stage" hidden>
+<div id="stageTop"><span id="chapter"></span><div class="spacer"></div><span id="time"></span><button id="pauseBtn"><svg class="ic" viewBox="0 0 24 24"><path stroke-width="5" d="M7 4v16M17 4v16"/></svg>暂停</button></div>
+<h2 id="cue"></h2><div id="caption"></div>
+<svg id="field" viewBox="0 0 640 540" role="img" aria-label="老师和下落节拍轨道">
+<defs><clipPath id="trackClip"><rect x="425" y="34" width="146" height="300" rx="3"/></clipPath></defs>
+<circle cx="222" cy="254" r="202" fill="#fbc54b"/><circle cx="222" cy="254" r="202" fill="url(#dots)"/>
+<ellipse cx="229" cy="522" rx="168" ry="13" fill="#172f4038"/>
+<use href="#coach" transform="translate(229 114)"/>
+<g id="stamp"><use href="#target" x="229" y="334"/></g>
+<rect x="425" y="34" width="146" height="300" fill="#fffdf1" stroke="#172f40" stroke-width="5" rx="7"/>
+<path d="M425 109h146M425 184h146M425 259h146" stroke="#95ae9c" stroke-width="3" stroke-dasharray="6 7"/>
+<g clip-path="url(#trackClip)"><g id="note"><rect id="bar" x="432" width="132" height="300" rx="5" fill="#c83823"/><text id="kind" x="498" text-anchor="middle" font-size="38" font-weight="900" fill="#fff4db"></text></g></g>
+<path d="M250 334H604" stroke="#172f40" stroke-width="6"/>
+<path d="M604 320L580 334L604 348Z" fill="#c83823"/>
+<text id="label" x="498" y="385" text-anchor="middle" font-weight="1000" font-size="36" fill="#b63221">肛 门</text>
+<g id="beats" fill="#172f40"></g></svg>
+<div id="timeline"><div id="elapsed"></div><i style="left:33.33%">★</i><i style="left:66.66%">★</i><i style="left:95.83%">★</i></div>
+</section></main>
+<footer><span>第 01 套　/　3 节 · 2 分钟</span><div class="spacer"></div><span class="key">96 BPM　✦　单人跟练</span><button id="version" aria-label="版本信息">v1.0.0</button></footer>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), modal=$('modal'), beat=.625, version=$('version').textContent;
+const score=[10,20,30,50,57.5,65,72.5,90,100,107.5].map(t=>({t,d:[10,20,30,90].includes(t)?2.5:1.25}));
+let mode='home',position=0,origin=0,skip=-1,ac,noise,master,raf,timer,next,office=false,volume=0,dialogName='';
+const voices=new Set();
+const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+function audio(){
+ try{
+  if(!ac){
+   ac=new AudioContext();master=ac.createGain();master.gain.value=.46;master.connect(ac.destination);
+   noise=ac.createBuffer(1,ac.sampleRate*.25,ac.sampleRate);
+   let data=noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=2*Math.random()-1;
+   ac.onstatechange=()=>{if(ac&&ac.state!=='running'&&running())pause()};
+  }
+  const ctx=ac;
+  function fallback(){
+   if(ctx!==ac||ctx.state==='running'||!running())return;
+   const t=clock()-origin;
+   ac=null;volume=2;updateSound();origin=clock()-t;
+   ctx.close().catch(()=>{});
+  }
+  ac.resume().catch(fallback);
+  setTimeout(fallback,1200);
+ }catch{ac=null;volume=2;updateSound()}
+}
+function hit(at,hz,end,dur,gain,type='sine'){
+ const n=type==='noise',src=n?ac.createBufferSource():ac.createOscillator(),amp=ac.createGain();
+ if(n){src.buffer=noise;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=hz;src.connect(f);f.connect(amp)}
+ else{src.type=type;src.frequency.setValueAtTime(hz,at);src.frequency.exponentialRampToValueAtTime(end,at+dur*.72);src.connect(amp)}
+ amp.gain.setValueAtTime(.0001,at);amp.gain.linearRampToValueAtTime(gain,at+.004);amp.gain.exponentialRampToValueAtTime(.0001,at+dur);amp.connect(master);
+ voices.add(src);src.onended=()=>{voices.delete(src);amp.disconnect()};src.start(at);src.stop(at+dur+.01)
+}
+function schedule(){
+ if(!ac||ac.state!=='running'||!running())return;
+ while(origin+next*beat/2<ac.currentTime+.1){
+  const i=next++,t=i*beat/2,at=origin+t;
+  if(t>=120||volume===2||at<ac.currentTime-.08)continue;
+  if(t<position){
+   if(i%2===0)hit(at,650,470,.12,.6);continue;
+  }
+  const j=score.findIndex(a=>t>=a.t&&t<=a.t+a.d);
+ const a=t>=2.5&&t<=5?{t:2.5,d:2.5}:j<0||j===skip?null:score[j];
+  if(i%2===0){
+   if(a&&t===a.t)hit(at,1050,745,.17,.73);
+   else if(a&&t===a.t+a.d)hit(at,440,210,.35,.83,'triangle');
+   else if(a)hit(at,790,600,.1,.35);
+   else if([10,50,90].some(q=>t>=q-2.5&&t<q))hit(at,630,430,.12,.44);
+  }
+  if(volume===1||score.some(e=>e.t===t+beat/2))continue;
+  const v=a ? .6 : 1;
+  if(i%4===0)hit(at,148,48,.26,.8*v);
+  if(i%4===2){hit(at,1250,1,.16,.32*v,'noise');hit(at,215,160,.09,.21*v)}
+  if(t>=40&&t<115)hit(at,5800,1,.075,(i%2?.19:.09)*v,'noise');
+  if(t>=90&&t<115&&i%4===1)hit(at,132,110,.21,.29,'triangle');
+  if((t>=46&&t<47.5)||(t>=86&&t<87.5))hit(at,620,1,.09,.25,'noise');
+ }
+}
+function halt(){
+ cancelAnimationFrame(raf);clearInterval(timer);
+ for(const v of voices){try{v.stop()}catch{}}
+ voices.clear()
+}
+function running(){return mode==='run'||mode==='count'}
+function clock(){return ac?ac.currentTime:performance.now()/1000}
+function showText(id,str){if($(id).textContent!==str)$(id).textContent=str}
+const dots=$('beats');
+for(let i=0;i<4;i++)dots.innerHTML+='<circle cx="'+(444+36*i)+'" cy="435" r="10"/>';
+function render(t){
+ const count=t<position,now=count?position:t;
+ const idx=score.findIndex((e,i)=>i!==skip&&e.t+e.d>now),a=score[idx];
+ const active=!count&&a&&now>=a.t, lead=a?a.t-t:Infinity;
+ const remain=count?position-t:lead;
+ const demo=now<7.5&&!count;
+ let cue=count?'准备 '+Math.ceil(remain/beat):demo?'先看示范':active?(now-a.t<beat?'轻收':'保持'):'放松';
+ let msg=active?'自然呼吸，别憋气':'完全放松，自然呼吸';
+ if(count)msg='保持放松，四拍后继续';
+ else if(demo)msg=now<2.5?(office?'准备开始':'“肛门？”　“到！”'):now<5?'条头触线时轻收，先看不用做':'条尾离线就放松，不用点击';
+ else if(now>=115)msg=office?'本次练习即将结束':'下课。肛门先走，其他部位随后。';
+ else if(now>=40&&now<47.5)msg=office?'下一节是短拍':'臀大肌同学，没点你。下一节短拍！';
+ else if(now>=80&&now<87.5)msg=office?'接下来长短交替':'接下来是混合题。允许弃权。';
+ else if(!active&&remain<=2.5)msg='下一次'+(a.d===2.5?'长':'短')+'拍 · '+Math.ceil(remain/beat);
+ const chapter=now<10?'整队':now<40?'第一节 · 原地提肛':now<50?'课间':now<80?'第二节 · 快问快答':now<90?'课间':now<115?'第三节 · 随堂抽查':'下课';
+ showText('chapter',office?chapter.replace('原地提肛','慢节拍'):chapter);
+ showText('cue',cue);showText('caption',msg);showText('time',stamp(now)+' / 02:00');
+ $('cue').classList.toggle('hot',!!active);
+ $('field').classList.toggle('lift',!!active||(demo&&now>=2.5&&now<5));
+ $('elapsed').style.transform='scaleX('+now/120+')';
+ document.querySelectorAll('#timeline i').forEach((e,i)=>e.classList.toggle('done',now>=[40,80,115][i]));
+ Array.from(dots.children).forEach((d,i)=>d.setAttribute('fill',i===((Math.floor(t/beat)%4+4)%4)?'#c83823':'#abb6a2'));
+ const delta=demo?2.5-t:lead, dur=demo?2.5:a?.d;
+ $('note').style.display=delta<=2.5&&delta>-dur?'':'none';
+ if(delta<=2.5&&delta>-dur){
+  const y=334-120*delta;
+  $('bar').setAttribute('height',120*dur);$('bar').setAttribute('y',y-120*dur);
+  $('bar').setAttribute('fill',dur===2.5?'#c83823':'#166558');
+  showText('kind',dur===2.5?'长':'短');$('kind').setAttribute('y',y-20);
+ }
+}
+let lastFrame;
+function frame(){
+ if(!running())return;
+ const t=clock()-origin;
+ if(t-lastFrame>.65){pause(lastFrame);return}
+ lastFrame=t;
+ if(t>=120){position=120;finish();return}
+ if(t>=position)mode='run';
+ render(t);raf=requestAnimationFrame(frame)
+}
+function play(resume=false){
+ halt();modal.close();audio();
+ if(!resume){position=0;skip=-1}
+ $('home').hidden=true;$('stage').hidden=false;document.body.classList.add('playing');
+ mode=resume?'count':'run';
+ const start=position-(resume?2.5:0);origin=clock()-start;lastFrame=start;next=Math.ceil(start*2/beat-1e-6);
+ schedule();timer=setInterval(schedule,25);frame();document.activeElement.blur()
+}
+function pause(t=clock()-origin){
+ if(!running())return;
+ if(mode==='run'){position=Math.min(120,Math.max(position,t));skip=score.findIndex(a=>a.t<=position&&position<a.t+a.d)}
+ mode='paused';halt();render(position);showText('cue','放松');$('field').classList.remove('lift');panel('pause')
+}
+function finish(){halt();mode='end';panel('end')}
+function home(){modal.close();mode='home';$('stage').hidden=true;$('home').hidden=false;document.body.classList.remove('playing');$('start').focus()}
+function updateSound(){
+ $('speaker').setAttribute('href',volume===2?'#mute':'#sound');
+ const s=['声音开','仅提示','已静音'][volume];showText('soundName',s);$('soundBtn').title=s;$('soundBtn').setAttribute('aria-label',s+'，切换声音')
+}
+function updateOffice(){
+ $('annotation').style.display=office?'none':'';
+ $('title').innerHTML=office?'节拍，<span>请就位！</span>':'肛门，<span>请就位！</span>';
+ showText('brand',office?'节拍广播体操':'提肛广播体操');showText('label',office?'目 标':'肛 门');document.title=office?'节拍广播体操':'肛门，请就位！ · 提肛广播体操'
+}
+const btn=(id,s,cl='primary')=>'<button id="'+id+'" class="'+cl+'">'+s+'</button>';
+const safety='<p class="small">像忍住排气一样轻收，自然呼吸，腹部、大腿和臀部放松。跟不上就跳过。疼痛或难以放松时请停止并咨询专业人员。</p>';
+function panel(name){
+ dialogName=name;
+ let h='',b='',pre='';
+ if(name==='pause'){
+  h=office?'课间休息':'肛门请假条';
+  pre='<svg id="slip" viewBox="-180 -115 360 545"><use href="#coach"/></svg><span class="seal">准假</span>';
+  b='<strong>'+(office?'已暂停':'事由：想松口气')+'</strong><p style="text-align:center">请完全放松　·　'+stamp(position)+'</p>'+btn('resume','继续游戏')+btn('restart','重新开始','alt')+btn('endBtn','结束练习','')+btn('options','调整设置','')
+ }else if(name==='confirm'){h='从头开始？';b='<p>本次进度会清空，重新从示范开始。</p>'+btn('again','确认重开')+btn('back','返回','alt')}
+ else if(name==='end'){h=position>=120?'下课啦！':'本次练习已结束';b='<p>已播放 '+stamp(position)+'　·　完成 '+[40,80,115].filter(t=>position>=t).length+' / 3 节</p><p>放松一下，正常呼吸。这里只记录播放进度，不检测身体动作。</p>'+btn('homeBtn','返回首页')+btn('again','再来一轮','alt')}
+ else if(name==='info'){h='版本信息';b='<b>Pelvic Floor Drill　'+version+'</b><p>首个正式版 · 三节跟练、四拍数入、离线声音和办公室模式。</p><p>版本遵循 SemVer，依次为主版本、次版本、修订号。</p><p class="small">© 2026 fake-Wittem · MITNC-1.0</p>'+btn('back','知道了')}
+ else if(name==='settings'){
+  h='训练设置';b='<label>声音<select id="volume"><option>伴奏和提示</option><option>仅提示音</option><option>静音</option></select></label><label>办公室模式<input type="checkbox" id="office"></label><p class="small">隐藏直白的标注和玩笑台词。</p><label>减少装饰动画<input type="checkbox" id="reduce"></label>'+btn('back','完成')
+ }else{
+  h=name==='help'?'怎么玩？':'开课前，认真说一句';
+  b=(name==='help'?'<p>① 看右边的节拍条，不用按键。条头触线轻收，条尾过线完全放松。</p><p>② 长条 4 拍，短条 2 拍。高木鱼声提示轻收，低音提示放松。</p><p>③ 空格暂停或继续。阶段星章只记录播放进度，不评判动作。</p>':'<p>前 10 秒先看示范。条头触线轻收，条尾过线就放松。全程无需点击。</p>')+safety+'<p class="small">节拍仅供参考，练习前请确认适合自己。</p>'+btn('again','开始跟练')+btn('back','返回首页','')
+ }
+ modal.innerHTML='<div class="line"></div>'+pre+'<h2 id="heading">'+h+'</h2>'+b;
+ if(!modal.open)modal.showModal();
+ if(name==='settings'){
+  $('volume').selectedIndex=volume;$('volume').onchange=e=>{volume=e.target.selectedIndex;updateSound()};
+  $('office').checked=office;$('office').onchange=e=>{office=e.target.checked;updateOffice();if(mode==='paused')render(position)};
+  $('reduce').checked=document.body.classList.contains('quiet');$('reduce').onchange=e=>document.body.classList.toggle('quiet',e.target.checked)
+ }
+ modal.querySelector('button,select').focus()
+}
+function back(){if(mode==='paused')panel('pause');else if(mode==='end')home();else modal.close()}
+modal.onclick=e=>{const f={resume:()=>play(true),restart:()=>panel('confirm'),again:()=>play(),options:()=>panel('settings'),back,endBtn:finish,homeBtn:home}[e.target.id];if(f)f()};
+modal.oncancel=e=>{e.preventDefault();if(dialogName!=='pause')back()};
+$('pauseBtn').onclick=()=>pause();$('start').onclick=()=>panel('intro');$('help').onclick=()=>panel('help');
+$('settings').onclick=()=>{if(running())pause();panel('settings')};
+$('version').onclick=()=>{if(running())pause();panel('info')};
+$('soundBtn').onclick=()=>{volume=(volume+1)%3;updateSound();$('soundBtn').blur()};
+document.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(e.code==='Escape'&&running()){e.preventDefault();pause();return}
+ if(e.code!=='Space'||e.target.matches('select,input'))return;
+ if(running()&&!e.target.matches('button')){e.preventDefault();pause()}
+ else if(mode==='paused'&&dialogName==='pause'&&e.target===$('resume')){e.preventDefault();play(true)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('pagehide',()=>pause());
+updateSound();
+const grain=document.createElement('canvas');grain.width=grain.height=180;
+const ctx=grain.getContext('2d'),pixels=ctx.createImageData(180,180);
+for(let i=0;i<pixels.data.length;i+=4)pixels.data[i+3]=Math.random()*128;
+ctx.putImageData(pixels,0,0);
+document.styleSheets[0].insertRule('body:after{background-image:url('+grain.toDataURL()+')!important}',0);
+</script>
+<!--
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
+Copyright (c) 2026 fake-Wittem
+
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
+
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
+
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+
+-->
+</body></html>
